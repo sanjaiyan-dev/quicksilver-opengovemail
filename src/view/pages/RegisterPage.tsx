@@ -1,5 +1,5 @@
 import { Box, Container, Link, Typography } from "@mui/material";
-import { useState } from "react";
+import { startTransition, useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { useAccount } from "../../nonview/core/AccountContext";
 import RegistrationForm, {
@@ -18,7 +18,7 @@ function RegisterPage() {
         ...data,
         email: data.email ?? data.emailAddress,
       });
-      navigate("/");
+      startTransition(() => navigate("/"));
       setLoading(false);
     } catch (error) {
       setLoading(false);

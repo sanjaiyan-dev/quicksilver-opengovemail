@@ -1,5 +1,5 @@
 import { Box, Container, Link, Typography } from "@mui/material";
-import { useState } from "react";
+import { startTransition, useState } from "react";
 import { Link as RouterLink, useNavigate } from "react-router";
 import { APIError } from "../../nonview/api/client";
 import { useAccount } from "../../nonview/core/AccountContext";
@@ -23,7 +23,7 @@ function LoginPage() {
         );
       }
       await reauthenticate(account.id, data.password);
-      navigate("/");
+      startTransition(() => navigate("/"));
       setLoading(false);
     } catch (error) {
       setLoading(false);
